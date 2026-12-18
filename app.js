@@ -118,7 +118,7 @@ $('#help').onclick=()=>dialog.showModal()
 $('#close').onclick=()=>dialog.close()
 $('#reset').onclick=reset
 window.onkeydown=e=>{
-  if(dialog.open||drag)return
+  if(document.querySelector("dialog[open]")||drag)return
   if(e.key==='Escape')connect(null)
   const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
   if(dir && active){e.preventDefault();move(dir[0]*10,dir[1]*10)}
@@ -139,6 +139,9 @@ file.onchange=()=>{
   const source=file.files[0]
   if(!source)return
   file.value=''
+  addImage(source)
+}
+function addImage(source){
   const img=new Image()
   img.onload=()=>{
     const el=document.createElement('button')
@@ -156,4 +159,52 @@ file.onchange=()=>{
     alert('讀不到圖片，請改用 PNG、JPEG、WebP 或 GIF。')
   }
   img.src=URL.createObjectURL(source)
+}
+
+const studio=$('#studio'),video=$('video'),snap=$('#snap')
+let session=0
+function stopCamera(){
+  session++
+  video.srcObject?.getTracks().forEach(track=>track.stop())
+  video.srcObject=null
+  video.hidden=true
+  snap.disabled=true
+}
+$('#camera').onclick=async()=>{
+  const id=++session
+  studio.showModal()
+  $('#notice').textContent='請允許相機權限，照片只在本機處理。'
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false})
+    if(id!==session||!studio.open){
+      stream.getTracks().forEach(track=>track.stop())
+      return
+    }
+    video.srcObject=stream
+    video.hidden=false
+    await video.play()
+    if(id!==session)return
+    snap.disabled=false
+    $('#notice').textContent='對準物件，拍完就能用滑鼠移動整張照片。'
+  }catch{
+    if(id!==session)return
+    stopCamera()
+    $('#notice').textContent='無法開啟相機。請檢查相機權限，或直接選圖片。'
+  }
+}
+studio.onclose=stopCamera
+$('#cancel').onclick=()=>studio.close()
+$('#fallback').onclick=()=>{studio.close();file.click()}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&studio.open)studio.close()
+})
+window.addEventListener('pagehide',stopCamera)
+snap.onclick=()=>{
+  const canvas=document.createElement('canvas')
+  const size=Math.min(video.videoWidth,video.videoHeight)
+  if(!size)return
+  canvas.width=canvas.height=Math.min(size,1024)
+  canvas.getContext('2d').drawImage(video,(video.videoWidth-size)/2,(video.videoHeight-size)/2,size,size,0,0,canvas.width,canvas.height)
+  studio.close()
+  canvas.toBlob(blob=>{if(blob)addImage(blob)},'image/jpeg',.92)
 }

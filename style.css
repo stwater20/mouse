@@ -55,3 +55,22 @@ section{top:4%}h1{font-size:5.3vw}#pad{width:49%;left:31%;height:25%;top:82%}#ho
 @media(max-aspect-ratio:9/10){#hint{top:70%;left:86%}}
 @media(max-width:480px){header{padding:0 2%}nav{gap:5px}nav button{padding:6px;font-size:12px;border-radius:9px}nav span{display:none}b{font-size:15px}b svg{width:20px}#reset{white-space:normal}}
 @media(max-width:360px){b svg{display:none}nav button{padding:5px 3px}}
+a{color:#6044ac;text-underline-offset:4px}
+header a{margin:0 auto 0 20px;text-decoration:none;font-size:15px}
+header a:hover{text-decoration:underline}
+dialog a{display:block;margin:16px 0;font-size:15px}
+#camera,#snap{background:#abebc4}
+#studio div{display:flex;gap:8px}
+#studio button{padding:8px 2px}
+#studio video{width:min(100%,42dvh);aspect-ratio:1;object-fit:cover;border-radius:12px;margin:0 auto 16px;border:2px solid}
+#studio video:not([hidden]){display:block}
+#studio{text-align:center;overflow:auto;touch-action:pan-y}
+dialog,dialog p{touch-action:pan-y}
+button:disabled{opacity:.45;cursor:default}
+@media(max-width:900px){header a span{display:none}nav{gap:8px}nav button{padding:7px 9px}}
+@media(max-width:740px){
+header{flex-wrap:wrap;height:96px;padding:6px 4% 12px}header a{margin:0;font-size:14px}nav{width:100%;justify-content:space-between}nav button{flex:1;white-space:nowrap;padding:5px 0;font-size:14px}main{height:calc(100dvh - 96px)}b{font-size:17px}
+}
+@media(max-height:540px) and (max-width:740px){
+header{height:48px;flex-wrap:nowrap;padding:0 2%}header a{font-size:12px}nav{width:auto;gap:5px}nav button{padding:4px;font-size:12px}main{height:calc(100dvh - 48px)}b{font-size:13px}b svg,nav span{display:none}
+}

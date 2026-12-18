@@ -1,10 +1,27 @@
 <!doctype html>
 <html lang="zh-Hant">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>萬物皆可移動 · Mouse Lab</title>
-<link rel="stylesheet" href="style.css">
-<header><b><svg width="35" height="38" viewBox="0 0 35 38"><path d="M4 3L31 21L19 22L24 32L17 35L12 24L4 32Z" fill="#ac96ff" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>萬物皆可移動</b><nav><input type="file" hidden id="file" accept="image/png,image/jpeg,image/webp,image/gif"><button id="add">＋ 圖片</button>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>萬物皆可移動｜用虛擬滑鼠移動物件和照片的小遊戲</title>
+<meta name="description" content="把藍牙接收器插到小鴨、吐司或仙人掌上，拖動虛擬滑鼠就能移動它！也可以拍照或加入自己的圖片，在手機和電腦上免費玩，照片只在瀏覽器內處理。">
+<link rel="canonical" href="https://mouse.sectools.tw/">
+<link rel="icon" href="duck.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="萬物皆可移動｜用虛擬滑鼠移動物件和照片的小遊戲">
+<meta property="og:description" content="把藍牙接收器插到小鴨、吐司或仙人掌上，拖動虛擬滑鼠就能移動它！也可以拍照或加入自己的圖片，在手機和電腦上免費玩，照片只在瀏覽器內處理。">
+<meta property="og:url" content="https://mouse.sectools.tw/">
+<meta property="og:image" content="https://mouse.sectools.tw/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="萬物皆可移動的五個玩具和虛擬滑鼠">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "萬物皆可移動", "url": "https://mouse.sectools.tw/", "description": "把藍牙接收器插到小鴨、吐司或仙人掌上，拖動虛擬滑鼠就能移動它！也可以拍照或加入自己的圖片，在手機和電腦上免費玩，照片只在瀏覽器內處理。", "inLanguage": "zh-Hant-TW", "image": "https://mouse.sectools.tw/share.png", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}}</script>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<header><b><svg width="35" height="38" viewBox="0 0 35 38"><path d="M4 3L31 21L19 22L24 32L17 35L12 24L4 32Z" fill="#ac96ff" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>萬物皆可移動</b><a href="https://sectools.tw/?utm_source=mouse&amp;utm_medium=referral&amp;utm_campaign=mouse_lab&amp;utm_content=header" target="_blank" rel="noopener">SecTools<span> 工具箱</span> ↗</a><nav><input type="file" hidden id="file" accept="image/png,image/jpeg,image/webp,image/gif"><button id="camera">拍照</button><button id="add">＋ 圖片</button>
 <button id="help"><span>?</span>玩法</button><button id="reset">↺　重置</button></nav></header>
 <main>
 <section aria-live="polite"><small id="state">尚未連線</small><h1 id="guide">把藍牙接收器插到任一物件上</h1></section>
@@ -14,6 +31,13 @@
 <button id="receiver" aria-label="藍牙接收器"><svg viewBox="0 0 60 86"><path fill="#d9d9e5" d="M12 43V4H48V43"/><path fill="#fff" stroke="none" d="M15 6H21V38H15Z"/><path d="M19 16h6v8h-6zm16 0h6v8h-6z" stroke="none" fill="#20202b"/><rect x="3" y="37" width="54" height="46" rx="10" fill="#343340"/><path d="M22 52L36 67L29 73V46L36 53L22 68" fill="none" stroke="white" stroke-width="3"/></svg></button>
 <aside id="hint">拖我！<svg viewBox="0 0 60 50"><path d="M51 4Q57 39 6 39L17 30M6 39L18 46" fill="none" stroke-width="2.7"/></svg></aside>
 </main>
-<dialog><h2>怎麼玩？</h2><p>① 拖曳藍牙接收器到想控制的物件上，也可以先點接收器，再點物件。</p><p>② 按住紫色墊子上的滑鼠拖動，物件就會跟著走。放開後可以再拖，也能用方向鍵微調。</p><p>③ 按「＋ 圖片」可以加入自己的照片，圖片只留在這個分頁，重置就會清除。</p><p>④ 把接收器拖到另一個物件就能換目標。點兩下接收器可拔除。</p><button id="close">知道了</button></dialog>
-<script src="art.js"></script><script src="app.js"></script>
+<dialog><h2>怎麼玩？</h2><p>① 拖曳藍牙接收器到想控制的物件上，也可以先點接收器，再點物件。</p><p>② 按住紫色墊子上的滑鼠拖動，物件就會跟著走。放開後可以再拖，也能用方向鍵微調。</p><p>③ 按「拍照」或「＋ 圖片」加入照片，接收器會自動插上。圖片只留在這個分頁，重置就會清除。</p><p>④ 把接收器拖到另一個物件就能換目標。點兩下接收器可拔除。</p><a href="https://sectools.tw/?utm_source=mouse&amp;utm_medium=referral&amp;utm_campaign=mouse_lab&amp;utm_content=help" target="_blank" rel="noopener">到 SecTools.tw 探索更多免費工具與遊戲 ↗</a><button id="close">知道了</button></dialog>
+<dialog id="studio">
+<h2>拍照移動</h2>
+<p id="notice" role="status">請允許相機權限，照片只在本機處理。</p>
+<video autoplay muted playsinline hidden></video>
+<div><button id="cancel">取消</button><button id="fallback">選圖片</button><button id="snap" disabled>拍照</button></div>
+</dialog>
+<script src="art.js"></script><script src="app.js?v=2"></script>
+</body>
 </html>
